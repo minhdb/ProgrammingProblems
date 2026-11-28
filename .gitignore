@@ -1,1 +1,5 @@
 .build/
+*.in
+*.out
+CHANGELOG.md
+revisit
