@@ -26,6 +26,8 @@
 #include <array>
 #include <iostream>
 
+#define sc static_cast
+
 using std::cout;
 using std::cin;
 using std::endl;
@@ -38,17 +40,11 @@ bool has_solution(const string& s, array<int, 26>& a)
     size_t n = s.size();
     for (const auto& c : s) a[c-'A']++;
     if (n % 2 == 0) {
-        for (const auto& i : a) {
-            if (i % 2 != 0)
-                return false;
-        }
+        for (const auto& i : a) if (i % 2 != 0) return false;
     } else {
         int odd_count = 0;
-        for (const auto& i : a)
-            if (i % 2 != 0)
-                odd_count++;
-        if (odd_count > 1)
-            return false;
+        for (const auto& i : a) if (i % 2 != 0) odd_count++;
+        if (odd_count > 1) return false;
     }
     return true;
 }
@@ -58,18 +54,16 @@ int main()
     string s;
     cin >> s;
     array<int, 26> a{0};
-    if (!has_solution(s, a)) {
-        cout << "NO SOLUTION" << endl;
-    } else {
-        size_t odd_idx = 0;
-        size_t idx = 0, jdx = s.size() - 1;
+    if (!has_solution(s, a)) cout << "NO SOLUTION" << endl;
+    else {
+        size_t odd_idx = 0, idx = 0, jdx = s.size() - 1;
         for (size_t i = 0; i < 26; i++) {
             if (a[i] % 2 != 0) {
                 odd_idx = i;
             } else {
                 while (a[i] > 0) {
-                    s[idx++] = static_cast<char>(i + 'A');
-                    s[jdx--] = static_cast<char>(i + 'A');
+                    s[idx++] = sc<char>(i + 'A');
+                    s[jdx--] = sc<char>(i + 'A');
                     a[i] -= 2;
                 }
             }
@@ -80,4 +74,5 @@ int main()
         }
         cout << s << endl;
     }
+    return 0;
 }
