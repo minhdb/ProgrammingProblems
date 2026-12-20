@@ -12,14 +12,11 @@ int main()
         int num;
         cin >> num;
         if (N - num < 0) {
-            denied += (M - i);
-            break;
+            denied++;
         } else {
             N -= num;
         }
     }
-    
     cout << denied << endl;
-    
     return 0;
 }
