@@ -8,9 +8,7 @@
  * followed by one or more lowercase English letters. For example,
  * "/leetcode" and "/leetcode/problems" are valid paths while an empty
  * string "" and "/" are not.
- *
  * Implement the FileSystem class:
- *
  * bool createPath(string path, int value): Creates a new path and associates
  * a value to it if possible and returns true. Returns false if the path
  * already exists or its parent path doesn't exist.
